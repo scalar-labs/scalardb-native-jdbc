@@ -61,7 +61,7 @@ EOF
 refresh || { echo "no credentials: aws login --profile $login first" >&2; exit 1; }
 case "${1:-}" in
   plan)
-    (. "$creds" && terraform -chdir="$here/terraform" init -input=false >/dev/null)
+    (. "$creds" && terraform -chdir="$here/terraform" init -input=false -lockfile=readonly >/dev/null)
     # a stack's workspace, made once; every call names it, so the selected one does not matter
     [ "$ws" = default ] || terraform -chdir="$here/terraform" workspace list | grep -qw "$ws" ||
       terraform -chdir="$here/terraform" workspace new "$ws" >/dev/null
