@@ -1,12 +1,14 @@
 # The benchmark environment of docs/plans/benchmark-environment.md: a client, the tier A databases
 # on EC2, the tier B databases on RDS. Every run ends in `terraform destroy`.
 
+# Exact versions from before HCSEC-2026-64 (HashiCorp's release signing keys stolen 2026-12-05):
+# loosen these once HashiCorp has rotated the keys.
 terraform {
-  required_version = ">= 1.5"
+  required_version = "= 1.17.1"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "= 5.100.0"
     }
   }
 }
